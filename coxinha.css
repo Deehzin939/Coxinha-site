@@ -1,0 +1,292 @@
+﻿/* Variaveis visuais do site: cores, sombras e fonte usadas nos outros estilos. */
+:root {
+  color-scheme: light;
+  --cream: #fff9ef;
+  --paper: #fffdf8;
+  --ink: #3d2c20;
+  --muted: #796a5d;
+  --orange: #e87932;
+  --orange-dark: #bd5421;
+  --yellow: #f5c55b;
+  --peach: #ffe4c5;
+  --green: #527d53;
+  --line: #f0e5d7;
+  --shadow: 0 18px 50px rgba(107, 71, 37, .1);
+  --radius: 24px;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* Ajustes gerais para manter medidas, links e campos consistentes. */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cream); color: var(--ink); }
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid #e6a544;
+  outline-offset: 3px;
+}
+.wrap { width: min(1200px, calc(100% - 48px)); margin-inline: auto; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px; color: var(--orange-dark);
+  font-size: .78rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase;
+}
+.eyebrow::before { content: ""; width: 20px; height: 3px; border-radius: 9px; background: var(--yellow); }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { letter-spacing: -.04em; }
+h2 { margin-bottom: 14px; font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.06; }
+.section-intro { max-width: 610px; margin-bottom: 38px; color: var(--muted); font-size: 1.05rem; line-height: 1.7; }
+section { padding: 68px 0; scroll-margin-top: 82px; }
+
+/* Cabecalho fixo no topo; os links viram um menu compacto no celular. */
+.site-header {
+  position: sticky; z-index: 20; top: 0; border-bottom: 1px solid rgba(240, 229, 215, .8);
+  background: rgba(255, 249, 239, .93); backdrop-filter: blur(14px);
+}
+.nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-size: 1.3rem; font-weight: 1000; letter-spacing: -.06em; }
+.brand-mark {
+  display: block; width: 42px; height: 42px; flex: 0 0 42px; border: 2px solid white;
+  border-radius: 15px; object-fit: cover; object-position: center 55%;
+  box-shadow: 0 5px 0 #c95d27; transform: rotate(-5deg);
+}
+.nav-links { display: flex; align-items: center; gap: 25px; color: #665548; font-size: .9rem; font-weight: 800; }
+.nav-links a:not(.button):hover { color: var(--orange-dark); }
+.menu-toggle {
+  display: none; border: 0; border-radius: 12px; background: var(--peach); padding: 10px 12px;
+  color: var(--ink); font-size: 1.2rem; cursor: pointer;
+}
+
+/* Estilo compartilhado pelos botoes de acao e pelo convite do Discord. */
+.button {
+  display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 9px;
+  border: 0; border-radius: 15px; padding: 0 20px; background: var(--orange); color: white;
+  box-shadow: 0 5px 0 #c85c28; font-weight: 900; cursor: pointer; transition: transform .18s, box-shadow .18s, background .18s;
+}
+.button:hover { background: var(--orange-dark); box-shadow: 0 3px 0 #99421b; transform: translateY(2px); }
+.button-small { min-height: 40px; border-radius: 13px; padding: 0 15px; font-size: .88rem; }
+.button-outline { border: 1px solid #e7d8c6; background: transparent; color: var(--ink); box-shadow: none; }
+.button-outline:hover { border-color: var(--orange); background: white; color: var(--orange-dark); box-shadow: none; }
+
+/* Apresentacao inicial: texto, convite e ilustracao decorativa. */
+.hero { position: relative; overflow: hidden; padding: 78px 0 80px; }
+.hero::before, .hero::after { position: absolute; z-index: -1; content: ""; border-radius: 50%; }
+.hero::before { width: 460px; height: 460px; top: -190px; right: -80px; background: #ffedcb; }
+.hero::after { width: 220px; height: 220px; right: 36%; bottom: -180px; background: #ffe7d4; }
+.hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 46px; }
+.hero h1 { max-width: 650px; margin: 17px 0; font-size: clamp(3.35rem, 7vw, 6.2rem); line-height: .96; }
+.hero h1 span { color: var(--orange); }
+.hero-copy { max-width: 530px; margin-bottom: 28px; color: var(--muted); font-size: 1.15rem; line-height: 1.7; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.tiny-note { margin: 22px 0 0; color: #8b7967; font-size: .82rem; }
+.hero-art { position: relative; min-height: 405px; display: grid; place-items: center; }
+.art-blob { position: absolute; width: min(390px, 90%); aspect-ratio: 1; border-radius: 44% 56% 61% 39% / 47% 40% 60% 53%; background: #f8d889; transform: rotate(-8deg); }
+.art-card {
+  position: absolute; display: grid; place-items: center; width: 220px; height: 250px;
+  border: 8px solid white; border-radius: 48% 48% 42% 42%; background: linear-gradient(155deg, #ffdb9a, #e9944c);
+  box-shadow: var(--shadow); transform: rotate(7deg);
+}
+.art-card::before { position: absolute; inset: 12px; border: 2px dashed rgba(255,255,255,.55); border-radius: inherit; content: ""; }
+.art-emoji { font-size: 8rem; filter: drop-shadow(0 13px 10px rgba(112, 63, 24, .2)); transform: rotate(-7deg); }
+.float-tag {
+  position: absolute; padding: 12px 16px; border: 1px solid rgba(240,229,215,.9); border-radius: 16px;
+  background: white; box-shadow: var(--shadow); font-size: .86rem; font-weight: 900;
+}
+.tag-one { top: 52px; left: 0; transform: rotate(-5deg); }
+.tag-two { right: 0; bottom: 76px; transform: rotate(4deg); }
+.spark { position: absolute; color: var(--orange); font-size: 2rem; }
+.spark-one { top: 58px; right: 60px; }
+.spark-two { bottom: 40px; left: 60px; color: var(--green); }
+
+/* Faixa com tres mensagens curtas logo abaixo da apresentacao. */
+.quick-facts { padding: 0 0 24px; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); }
+.fact { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 20px; text-align: left; }
+.fact + .fact { border-left: 1px solid var(--line); }
+.fact-icon { font-size: 1.5rem; }
+.fact strong, .fact small { display: block; }
+.fact strong { font-size: .95rem; }
+.fact small { margin-top: 3px; color: var(--muted); font-size: .78rem; }
+
+/* Grade usada nas secoes de apresentacao e valores da comunidade. */
+.about-grid { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: 70px; }
+.about-card { position: relative; padding: 34px; border-radius: var(--radius); background: #f8e9d1; }
+.about-card .big-emoji { display: block; margin-bottom: 12px; font-size: 4.5rem; }
+.about-card blockquote { margin: 0; font-size: 1.35rem; font-weight: 900; line-height: 1.35; }
+.about-card small { display: block; margin-top: 14px; color: var(--muted); }
+.values { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.value { display: flex; gap: 13px; align-items: flex-start; }
+.value-icon { display: grid; flex: 0 0 42px; height: 42px; place-items: center; border-radius: 14px; background: #fff0d6; font-size: 1.2rem; }
+.value h3 { margin: 3px 0 5px; font-size: 1rem; }
+.value p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.55; }
+
+/* Fundo alternado para destacar algumas secoes da pagina. */
+.tinted { background: #fff3e2; }
+.center-heading { text-align: center; }
+.center-heading .section-intro { margin-inline: auto; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.step-card { position: relative; padding: 27px; border: 1px solid #f1e2cd; border-radius: 20px; background: var(--paper); }
+.step-number { display: grid; width: 38px; height: 38px; place-items: center; margin-bottom: 19px; border-radius: 13px; background: var(--yellow); font-weight: 1000; }
+.step-card h3 { margin-bottom: 9px; font-size: 1.1rem; }
+.step-card p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.6; }
+.center-cta { margin-top: 32px; text-align: center; }
+
+/* Listas em cartoes: regras, jogos e agenda. */
+.rules-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; }
+.rule { display: flex; gap: 14px; padding: 18px; border: 1px solid var(--line); border-radius: 17px; background: var(--paper); }
+.rule-check { display: grid; flex: 0 0 30px; height: 30px; place-items: center; border-radius: 10px; background: #e8f1df; color: var(--green); font-weight: 1000; }
+.rule h3 { margin: 2px 0 5px; font-size: .98rem; }
+.rule p { margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.5; }
+.rules-foot { margin: 20px 0 0; color: var(--muted); font-size: .9rem; }
+
+.game-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+.game-card { min-height: 142px; display: flex; flex-direction: column; justify-content: space-between; padding: 20px; border-radius: 19px; background: var(--paper); box-shadow: 0 7px 22px rgba(107,71,37,.055); }
+.game-emoji { font-size: 2rem; }
+.game-logo { display: block; width: 48px; height: 48px; border-radius: 12px; object-fit: cover; }
+.game-card strong { font-size: 1rem; }
+.game-card small { display: block; margin-top: 4px; color: var(--muted); font-size: .78rem; }
+.game-note { margin: 20px 0 0; color: var(--muted); font-size: .9rem; }
+.game-link-card {
+  display: grid; grid-template-columns: minmax(220px, .72fr) minmax(340px, 1.28fr) auto;
+  align-items: end; gap: 24px; margin: 28px 0 18px; padding: 26px;
+  border: 1px solid #edcf9f; border-radius: 22px; background: linear-gradient(135deg, #fff7e6, #fffdf8);
+  box-shadow: 0 10px 30px rgba(107,71,37,.07);
+}
+.game-link-heading { display: flex; grid-column: 1; grid-row: 1; align-items: center; gap: 13px; align-self: center; }
+.game-link-icon { display: grid; flex: 0 0 52px; height: 52px; place-items: center; border-radius: 16px; background: #f8d889; font-size: 1.7rem; }
+.game-link-label { display: block; margin-bottom: 4px; color: var(--orange-dark); font-size: .72rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+.game-link-heading h3 { margin: 0; font-size: 1.05rem; line-height: 1.35; }
+.game-link-status { grid-column: 2; grid-row: 1; align-self: center; margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.5; }
+.game-link-status.is-pinned { color: var(--green); font-weight: 800; }
+.game-link-open { grid-column: 3; grid-row: 1; min-height: 44px; padding-inline: 14px; white-space: nowrap; }
+.game-link-open[hidden] { display: none; }
+.game-link-install { grid-column: 2 / 4; grid-row: 2; color: var(--orange-dark); font-size: .8rem; font-weight: 900; }
+.game-link-install:hover { text-decoration: underline; }
+.event-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+.event-card { overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); }
+.event-top { padding: 20px 22px 15px; background: #f9e3bd; }
+.event-top.pink { background: #f7ded4; }
+.event-top.green { background: #e2ecd8; }
+.event-label { font-size: .75rem; font-weight: 1000; letter-spacing: .1em; text-transform: uppercase; }
+.event-emoji { float: right; font-size: 1.55rem; }
+.event-card h3 { margin: 12px 0 0; font-size: 1.2rem; }
+.event-body { padding: 18px 22px 22px; }
+.event-body p { min-height: 48px; margin-bottom: 14px; color: var(--muted); font-size: .88rem; line-height: 1.55; }
+.event-body small { color: var(--orange-dark); font-weight: 900; }
+.calendar { max-width: 880px; margin: 28px auto 0; padding: 24px; border: 1px solid var(--line); border-radius: 22px; background: var(--paper); box-shadow: 0 7px 22px rgba(107,71,37,.055); }
+.calendar-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.calendar-toolbar h3 { margin: 0; font-size: 1.2rem; text-align: center; text-transform: capitalize; }
+.calendar-nav { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--line); border-radius: 12px; background: var(--cream); color: var(--ink); font-size: 1.6rem; cursor: pointer; }
+.calendar-nav:hover { background: #ffe3b2; }
+.calendar-weekdays, .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.calendar-weekdays { margin-bottom: 8px; color: var(--muted); font-size: .8rem; font-weight: 900; text-align: center; }
+.calendar-day { display: flex; min-height: 92px; flex-direction: column; gap: 8px; padding: 10px; border: 1px solid var(--line); border-radius: 13px; background: #fffdfa; }
+.calendar-day.is-empty { visibility: hidden; }
+.calendar-day.is-choice-day { border-color: #f0d39d; background: #fff5e3; }
+.calendar-day.is-free-day { border-color: #cdddbe; background: #e8f1df; }
+.calendar-date { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 50%; font-size: .88rem; font-weight: 900; }
+.calendar-day.is-today .calendar-date { background: var(--ink); color: white; }
+.calendar-event { color: var(--ink); font-size: .72rem; font-weight: 800; line-height: 1.3; }
+.calendar-legend { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 18px; color: var(--muted); font-size: .82rem; }
+.calendar-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend-dot { width: 11px; height: 11px; border-radius: 50%; }
+.choice-dot { background: #edb548; }
+.free-dot { background: #84a765; }
+
+@media (max-width: 1050px) {
+  .game-link-card { grid-template-columns: 1fr; align-items: stretch; }
+  .game-link-heading, .game-link-status, .game-link-open, .game-link-install { grid-column: 1; grid-row: auto; }
+  .game-link-status { align-self: auto; }
+}
+
+/* Chamada em destaque para entrar no servidor. */
+.highlight { padding: 0 0 56px; }
+.highlight-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 35px 40px;
+  border-radius: var(--radius); background: var(--ink); color: white;
+}
+.highlight-card h2 { margin: 9px 0; font-size: clamp(1.7rem, 4vw, 2.7rem); }
+.highlight-card p { max-width: 590px; margin: 0; color: #e8d8c7; line-height: 1.6; }
+.highlight-card .eyebrow { color: #ffd681; }
+.highlight-card .button { flex: 0 0 auto; }
+
+/* Cartoes para perfis da equipe. */
+.staff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 17px; }
+.staff-card { padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); text-align: center; }
+.staff-avatar { display: grid; width: 76px; height: 76px; place-items: center; margin: 0 auto 15px; border-radius: 26px; background: #ffe3b2; font-size: 2.4rem; object-fit: cover; transform: rotate(-4deg); }
+.staff-card:nth-child(2) .staff-avatar { background: #e2ecd8; transform: rotate(3deg); }
+.staff-card:nth-child(3) .staff-avatar { background: #f7ded4; transform: rotate(-2deg); }
+.staff-role { display: inline-block; margin-bottom: 8px; border-radius: 999px; padding: 5px 10px; background: #fff0d6; color: var(--orange-dark); font-size: .72rem; font-weight: 900; }
+.staff-card h3 { margin-bottom: 5px; overflow-wrap: anywhere; font-size: 1.08rem; }
+.staff-card p { margin: 0; color: var(--muted); font-size: .84rem; }
+.staff-note { margin: 19px 0 0; color: var(--muted); font-size: .86rem; text-align: center; }
+
+/* Rodape, aviso flutuante e ajustes para telas menores. */
+.footer { padding: 30px 0; border-top: 1px solid var(--line); }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.footer p { margin: 0; color: var(--muted); font-size: .83rem; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 17px; color: var(--muted); font-size: .83rem; font-weight: 800; }
+.footer-links a:hover { color: var(--orange-dark); }
+.toast {
+  position: fixed; z-index: 50; right: 20px; bottom: 20px; max-width: min(390px, calc(100% - 40px));
+  padding: 15px 18px; border-radius: 15px; background: var(--ink); color: white; box-shadow: var(--shadow);
+  opacity: 0; pointer-events: none; transform: translateY(10px); transition: .2s ease;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* Em tablets, reduz espacamentos e quantidade de colunas. */
+@media (max-width: 860px) {
+  .nav-links { gap: 14px; font-size: .82rem; }
+  .nav-links .button { padding-inline: 12px; }
+  .hero-grid { gap: 20px; }
+  .hero-art { min-height: 340px; }
+  .about-grid { gap: 36px; }
+  .game-grid { grid-template-columns: repeat(2, 1fr); }
+}
+/* Em celulares, empilha conteudo e mostra o botao do menu. */
+@media (max-width: 680px) {
+  .wrap { width: min(100% - 32px, 520px); }
+  section { padding: 65px 0; }
+  .nav { min-height: 66px; }
+  .menu-toggle { display: block; }
+  .nav-links {
+    position: absolute; top: 65px; left: 0; right: 0; display: none; align-items: stretch;
+    padding: 14px 20px 20px; border-bottom: 1px solid var(--line); background: var(--cream);
+  }
+  .nav-links.open { display: flex; flex-direction: column; }
+  .nav-links a { padding: 9px 4px; }
+  .nav-links .button { align-self: flex-start; padding-inline: 16px; }
+  .hero { padding: 56px 0 48px; }
+  .hero-grid, .about-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: clamp(3.2rem, 16vw, 5rem); }
+  .hero-art { min-height: 300px; margin-top: 8px; }
+  .art-blob { width: 280px; }
+  .art-card { width: 166px; height: 194px; }
+  .art-emoji { font-size: 6rem; }
+  .tag-one { left: 5px; top: 25px; }
+  .tag-two { right: 0; bottom: 38px; }
+  .facts { grid-template-columns: 1fr; }
+  .fact { justify-content: flex-start; padding: 15px 20px; }
+  .fact + .fact { border-top: 1px solid var(--line); border-left: 0; }
+  .values, .rules-grid { grid-template-columns: 1fr; }
+  .steps, .event-grid, .staff-grid { grid-template-columns: 1fr; }
+  .calendar { padding: 14px; }
+  .calendar-weekdays, .calendar-grid { gap: 4px; }
+  .calendar-weekdays { font-size: .67rem; }
+  .calendar-day { min-height: 74px; gap: 5px; padding: 5px 3px; border-radius: 9px; }
+  .calendar-date { width: 24px; height: 24px; font-size: .78rem; }
+  .calendar-event { font-size: .57rem; }
+  .game-link-card { grid-template-columns: 1fr; align-items: stretch; padding: 20px; }
+  .game-link-open { justify-self: start; }
+  .step-card { padding: 22px; }
+  .event-body p { min-height: 0; }
+  .highlight { padding-bottom: 65px; }
+  .highlight-card { align-items: flex-start; flex-direction: column; padding: 27px; }
+  .suggestion-grid { gap: 24px; }
+  .footer-inner { align-items: flex-start; flex-direction: column; }
+}
+/* Respeita a preferencia do sistema por menos animacoes. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
